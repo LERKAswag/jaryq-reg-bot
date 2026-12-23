@@ -79,7 +79,7 @@ async def cmd_addadmin(
     change = f" (было: {ROLE_TITLES[previous]})" if previous and previous != role else ""
     await message.answer(f"✅ {who} теперь {ROLE_TITLES[role]}{change}.")
     try:
-        await bot.send_message(user.id, f"🛠 Тебе выдана роль «{ROLE_TITLES[role]}» в боте Business Cup. Меню: /admin")
+        await bot.send_message(user.id, f"🛠 Тебе выдана роль «{ROLE_TITLES[role]}» в боте JARYQ. Меню: /admin")
     except Exception:
         await message.answer("ℹ️ Сообщить человеку не удалось: он ещё не открывал бота. Роль уже действует.")
 

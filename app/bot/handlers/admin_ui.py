@@ -687,7 +687,7 @@ async def on_poll_start_ask(callback: CallbackQuery, settings: Settings) -> None
     await _edit_or_send(
         callback,
         "▶️ Разослать всем привязанным участникам опрос «Ты придёшь?» с кнопками «Приду / Не смогу / Пока думаю»?\n"
-        "Перед опросом всем автоматически уйдёт анонс о Business Cup, опрос придёт сразу за ним.\n"
+        "Перед опросом всем автоматически уйдёт анонс о JARYQ, опрос придёт сразу за ним.\n"
         f"Тем, кто не ответил или ответил «Пока думаю», через 6 часов придёт одно напоминание.{test}",
         _kb([_btn("Да, запустить", "a:poll:startok"), _btn("Отмена", "m:comms")]),
     )
@@ -799,7 +799,7 @@ async def on_admin_role(callback: CallbackQuery, state: FSMContext, session: Asy
     await session.commit()
     await apply_admin_commands(bot, user.id, role)
     try:
-        await bot.send_message(user.id, f"🛠 Тебе выдана роль «{ROLE_TITLES[role]}» в боте Business Cup. Нажми «{ADMIN_BUTTON}».",
+        await bot.send_message(user.id, f"🛠 Тебе выдана роль «{ROLE_TITLES[role]}» в боте JARYQ. Нажми «{ADMIN_BUTTON}».",
                                reply_markup=admin_reply_keyboard())
     except Exception:
         await callback.message.answer("ℹ️ Сообщить человеку не удалось — он ещё не открывал бота. Роль уже действует.")

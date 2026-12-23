@@ -38,12 +38,12 @@ ATTENDANCE_OPTIONS = [
 # Цвет кнопки по ответу. Жёлтого стиля у кнопок Telegram нет, поэтому «думаю» без заливки, с 🟡 в подписи.
 OPTION_STYLES = {"yes": "success", "no": "danger"}
 DEFAULT_ATTENDANCE_QUESTION = (
-    "⏳ <b>Business Cup 2.0 уже совсем скоро!</b>\n\n"
-    "📍 <b>Venue:</b> Nazarbayev University\n🗓 <b>Date:</b> 14–15 ноября\n\n<b>Ты придёшь?</b>"
+    "⏳ <b>JARYQ уже совсем скоро!</b>\n\n"
+    "📍 <b>Venue:</b> Nazarbayev University\n🗓 <b>Date:</b> 29–31 января\n\n<b>Ты придёшь?</b>"
 )
 DEFAULT_ATTENDANCE_QUESTION_EN = (
-    "⏳ <b>Business Cup 2.0 is almost here!</b>\n\n"
-    "📍 <b>Venue:</b> Nazarbayev University\n🗓 <b>Date:</b> November 14–15\n\n<b>Are you coming?</b>"
+    "⏳ <b>JARYQ is almost here!</b>\n\n"
+    "📍 <b>Venue:</b> Nazarbayev University\n🗓 <b>Date:</b> January 29–31\n\n<b>Are you coming?</b>"
 )
 
 
@@ -67,9 +67,9 @@ async def poll_keyboard_rows(session: AsyncSession, poll_id: int, lang: str) -> 
 
 
 # Анонс, который уходит всем сразу перед опросом явки.
-ATTENDANCE_INTRO = """🎮 <b>Не упусти шанс выиграть 5 000 000 тенге на Business Cup 2.0!</b>
+ATTENDANCE_INTRO = """🎮 <b>Не упусти шанс выиграть 5 000 000 тенге на JARYQ!</b>
 
-24 часа работы над IT-продуктом вместе с командой. И это не только код и дедлайны. AIESEC позаботились о том, чтобы твой опыт был незабываемым!
+Три дня кейс-чемпионата вместе с командой. И это не только код и дедлайны. AIESEC позаботились о том, чтобы твой опыт был незабываемым!
 
 ☕️ кофе-брейки, чтобы перезарядиться и обсудить идеи
 🏓 коворкинг-зоны для спокойной работы
@@ -77,10 +77,10 @@ ATTENDANCE_INTRO = """🎮 <b>Не упусти шанс выиграть 5 000 
 🎁 мерчпак на память
 🤝 нетворкинг и знакомства, из которых может вырасти что-то большее
 
-За эти два дня ты поработаешь над реальным кейсом, найдёшь своих людей и попадёшь в комьюнити, которое не заканчивается вместе с хакатоном.
+За эти три дня ты поработаешь над реальным кейсом, найдёшь своих людей и попадёшь в комьюнити, которое не заканчивается вместе с хакатоном.
 
 📍 Nazarbayev University
-🗓 14–15 ноября"""
+🗓 29–31 января"""
 
 
 async def create_attendance_poll(

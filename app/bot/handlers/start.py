@@ -208,7 +208,7 @@ async def start_plain(
     if role:
         # Админ или волонтёр, не участник: сразу админка, номер не спрашиваем.
         await state.clear()
-        await message.answer("Привет! Ты в команде бота Business Cup 🛠", reply_markup=admin_reply_keyboard())
+        await message.answer("Привет! Ты в команде бота JARYQ 🛠", reply_markup=admin_reply_keyboard())
         await show_main(message, role, settings)
         return
     await link_or_ask_contact(message, state=state, session=session, bot=bot, redis=redis, settings=settings, lang=lang)

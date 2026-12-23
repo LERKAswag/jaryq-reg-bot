@@ -1,12 +1,12 @@
 start:
-  hello: "👋 Hi! This is the <b>Business Cup 2.0</b> participant bot."
+  hello: "👋 Hi! This is the <b>JARYQ</b> participant bot."
   welcome: |-
     🎉 <b>{name}, congrats on passing the selection!</b>
 
-    You're officially in <b>Business Cup 2.0</b>, with 24 hours ahead to turn an idea into a product 🚀
+    You're officially in <b>JARYQ</b>, with a three-day case championship ahead, where your ideas will turn into feasible technical solutions💡
 
     📍 <b>Venue:</b> Nazarbayev University
-    🗓 <b>Date:</b> November 14–15
+    🗓 <b>Date:</b> January 29–31
 
     If you still haven't joined our <a href="{channel}">Telegram channel</a>, we <b>strongly recommend</b> it. All the main news will be there!
   welcome_menu: |-
@@ -23,7 +23,7 @@ start:
   welcome_back: "👋 Welcome back, {name}! It's all in the menu below."
   games_hint: "🎮 <b>While you wait</b>, jump into the games: the photo hunt and the expedition are already open!"
   ask_contact: |-
-    👋 Hi! This bot is for <b>Business Cup 2.0</b> participants.
+    👋 Hi! This bot is for <b>JARYQ</b> participants.
 
     If you passed the selection, tap the button below and we'll match your number with your application.
   contact_button: "📱 Share contact"
@@ -74,9 +74,9 @@ content:
   schedule: |-
     🗓 <b>The schedule</b> will be here closer to the event.
 
-    For now, save the dates: <b>November 14–15</b>, Nazarbayev University.
-  location: "📍 <b>Nazarbayev University</b>\nAstana, 53 Kabanbay Batyr Ave\n\n🟠 <b>November 14:</b> Orange Hall"
-  location_final: "🟢 <b>November 15:</b> Green Hall"
+    For now, save the dates: <b>January 29–31</b>, Nazarbayev University.
+  location: "📍 <b>Nazarbayev University</b>\nAstana, 53 Kabanbay Batyr Ave\n\n🟠 <b>January 29:</b> Orange Hall"
+  location_final: "🟢 <b>January 31:</b> Green Hall"
   contacts: |-
     ☎️ <b>Organizers:</b> {contact}
     📣 <b>Channel:</b> {channel}

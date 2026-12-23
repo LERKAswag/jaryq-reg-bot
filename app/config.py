@@ -73,7 +73,7 @@ class Settings(BaseSettings):
     sheet_finalists_worksheet: str = "Финал (BOT)"  # туда команда переносит прошедших в финал, вкладку создаёт бот
     # День только для финалистов (YYYY-MM-DD): не финалиста QR не отмечает, отметить может волонтёр через /find.
     # Пока список финалистов пуст, ограничения нет. Пусто — ограничения нет вообще.
-    finals_day: str = "2026-11-15"
+    finals_day: str = "2027-01-31"
     sheet_teams_worksheet: str = ""  # лист "team_name, email"; пусто → не читаем
     # Поле участника → название колонки, если оно не из стандартных (см. DEFAULT_COLUMN_ALIASES в importer.py).
     sheet_column_map: dict[str, str] = {}
@@ -90,8 +90,9 @@ class Settings(BaseSettings):
     # Дни мероприятия: создаются при старте, если их ещё нет в БД (дальше админ правит командой /day).
     # Время — местное (TIMEZONE).
     event_days: list[dict[str, str]] = [
-        {"date": "2026-11-14", "label": "День 1", "opens": "08:00", "closes": "13:00"},
-        {"date": "2026-11-15", "label": "День 2", "opens": "08:00", "closes": "13:00"},
+        {"date": "2027-01-29", "label": "День 1", "opens": "08:00", "closes": "13:00"},
+        {"date": "2027-01-30", "label": "День 2", "opens": "08:00", "closes": "13:00"},
+        {"date": "2027-01-31", "label": "День 3", "opens": "15:00", "closes": "22:00"},
     ]
 
     @field_validator("sheet_selected_values", mode="before")
