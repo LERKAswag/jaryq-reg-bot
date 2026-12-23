@@ -1,6 +1,6 @@
-# bc2regbot — бот участника Business Cup 2.0
+# jaryq-reg-bot — бот участника JARYQ
 
-Telegram-бот регистрации, коммуникации и чекина для Business Cup 2.0 (Zimran x AIESEC, 14–15 ноября,
+Telegram-бот регистрации, коммуникации и чекина для JARYQ (Zimran x AIESEC, 29–31 января,
 Nazarbayev University, Астана). Пускает только отобранных, привязывает Telegram по персональной
 ссылке, рассылает новости и опрос явки, отмечает на входе по меняющемуся QR и сообщает боту игр
 ([bchbot](https://github.com/ewalovespewa-cmyk/bchbot)), кто активировал бота и кто пришёл.
@@ -151,7 +151,7 @@ Postgres — единственный источник правды; Redis — F
    есть строки `bot_started`, `webhook_set`, `admin_chat_ok`, `scheduler_leadership`.
 
 ## Google Sheets (service account)
-**Как устроена таблица.** Бот работает с одной Google-таблицей, например «Business Cup 2.0 — кандидаты»:
+**Как устроена таблица.** Бот работает с одной Google-таблицей, например «JARYQ — кандидаты»:
 
 | Вкладка | Кто ведёт | Что в ней |
 |---|---|---|
