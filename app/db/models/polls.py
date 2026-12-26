@@ -56,6 +56,7 @@ class PollOption(Base):
     code: Mapped[str] = mapped_column(String(32))  # yes / no / maybe
     label_ru: Mapped[str] = mapped_column(String(100))
     label_en: Mapped[str | None] = mapped_column(String(100))
+    label_kk: Mapped[str | None] = mapped_column(String(100))
     position: Mapped[int] = mapped_column(Integer, server_default="0")
     asks_reason: Mapped[bool] = mapped_column(Boolean, server_default=false())
     # Такой ответ считается «ещё не решил»: человеку продолжают приходить напоминания.

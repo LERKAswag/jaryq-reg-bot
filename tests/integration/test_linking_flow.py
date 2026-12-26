@@ -143,6 +143,10 @@ async def test_status_and_pages(h, session):
 
 async def test_language_switch(h, session):
     await h.text(ARU, "/start ARUtoken0001")
+    await h.text(ARU, "🌐 Қазақша")
+    assert (await participant(session, "aru@mail.com")).lang == "kk"
+    await h.text(ARU, "👤 Менің мәртебем")
+    assert "Менің мәртебем" in h.session.last_text(ARU)
     await h.text(ARU, "🌐 English")
     assert (await participant(session, "aru@mail.com")).lang == "en"
     await h.text(ARU, "👤 My status")
@@ -268,6 +272,7 @@ async def test_status_shows_first_stage_without_team(h, session):
     status = h.session.last_text(5001)
     assert "Первый этап отбора пройден" in status and "Solo Participant" not in status and "Команда" not in status
 
+    await h.text(5001, "🌐 Қазақша")
     await h.text(5001, "🌐 English")
     await h.text(5001, "👤 My status")
     assert "First selection stage passed" in h.session.last_text(5001)

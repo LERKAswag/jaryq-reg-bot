@@ -12,7 +12,7 @@ from app.i18n import t
 
 async def attendance_answer(session: AsyncSession, participant_id: int, lang: str) -> str | None:
     row = await session.execute(
-        select(PollOption.label_ru, PollOption.label_en)
+        select(PollOption.label_ru, PollOption.label_kk, PollOption.label_en)
         .join(PollAnswer, PollAnswer.option_id == PollOption.id)
         .join(Poll, Poll.id == PollAnswer.poll_id)
         .where(Poll.kind == PollKind.ATTENDANCE, PollAnswer.participant_id == participant_id)
@@ -22,8 +22,8 @@ async def attendance_answer(session: AsyncSession, participant_id: int, lang: st
     found = row.first()
     if not found:
         return None
-    label_ru, label_en = found
-    return label_en if lang == "en" and label_en else label_ru
+    label_ru, label_kk, label_en = found
+    return {"en": label_en, "kk": label_kk}.get(lang) or label_ru
 
 
 async def build_status(

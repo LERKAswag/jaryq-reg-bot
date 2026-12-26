@@ -30,10 +30,10 @@ from app.services.importer import participant_team_name
 from app.services.settings_store import ATTENDANCE_POLL_SENT, claim_setting
 
 ATTENDANCE_OPTIONS = [
-    # code, ru, en, asks_reason, keeps_reminding
-    ("yes", "🟢 Приду", "🟢 I'm coming", False, False),
-    ("no", "🔴 Не смогу", "🔴 Can't make it", True, False),
-    ("maybe", "🟡 Пока думаю", "🟡 Still thinking", False, True),
+    # code, ru, kk, en, asks_reason, keeps_reminding
+    ("yes", "🟢 Приду", "🟢 Келемін", "🟢 I'm coming", False, False),
+    ("no", "🔴 Не смогу", "🔴 Келе алмаймын", "🔴 Can't make it", True, False),
+    ("maybe", "🟡 Пока думаю", "🟡 Әзірге ойланып жүрмін", "🟡 Still thinking", False, True),
 ]
 # Цвет кнопки по ответу. Жёлтого стиля у кнопок Telegram нет, поэтому «думаю» без заливки, с 🟡 в подписи.
 OPTION_STYLES = {"yes": "success", "no": "danger"}
@@ -48,7 +48,8 @@ DEFAULT_ATTENDANCE_QUESTION_EN = (
 
 
 def option_label(option: PollOption, lang: str) -> str:
-    return option.label_en if lang == "en" and option.label_en else option.label_ru
+    localized = {"en": option.label_en, "kk": option.label_kk}.get(lang)
+    return localized or option.label_ru
 
 
 def is_open(poll: Poll, now: datetime | None = None) -> bool:
@@ -105,10 +106,10 @@ async def create_attendance_poll(
     )
     session.add(poll)
     await session.flush()
-    for position, (code, ru, en, reason, keep) in enumerate(ATTENDANCE_OPTIONS):
+    for position, (code, ru, kk, en, reason, keep) in enumerate(ATTENDANCE_OPTIONS):
         session.add(
             PollOption(
-                poll_id=poll.id, code=code, label_ru=ru, label_en=en, position=position, asks_reason=reason,
+                poll_id=poll.id, code=code, label_ru=ru, label_kk=kk, label_en=en, position=position, asks_reason=reason,
                 keeps_reminding=keep,
             )
         )

@@ -11,7 +11,7 @@ from app.bot.handlers.start import ask_contact
 from app.bot.keyboards import main_menu, menu_text
 from app.config import Settings
 from app.db.models import Participant
-from app.i18n import t
+from app.i18n import DEFAULT_LANG, SUPPORTED_LANGS, t
 from app.services.content import get_page, send_page
 from app.services.status import build_status
 
@@ -61,7 +61,9 @@ async def show_contacts(message: Message, session: AsyncSession, settings: Setti
 
 @router.message(menu_text("language"))
 async def switch_language(message: Message, participant: Participant) -> None:
-    participant.lang = "en" if participant.lang == "ru" else "ru"
+    # Кнопка переключает по кругу ru → kk → en; на ней написан следующий язык.
+    current = participant.lang if participant.lang in SUPPORTED_LANGS else DEFAULT_LANG
+    participant.lang = SUPPORTED_LANGS[(SUPPORTED_LANGS.index(current) + 1) % len(SUPPORTED_LANGS)]
     await message.answer(t("menu.language_switched", participant.lang), reply_markup=main_menu(participant.lang))
 
 

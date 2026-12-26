@@ -31,11 +31,30 @@ def test_webhook_url(monkeypatch):
 def test_pick_lang():
     assert pick_lang("en") == "en"
     assert pick_lang("en-US") == "en"
-    assert pick_lang("kk") == "ru"
+    assert pick_lang("kk") == "kk"
+    assert pick_lang("de") == "ru"
     assert pick_lang(None) == "ru"
 
 
 def test_translation_fallbacks():
     assert "Something went wrong" in t("errors.generic", "en")
-    assert t("errors.generic", "kk") == t("errors.generic", "ru")
+    assert t("errors.generic", "de") == t("errors.generic", "ru")  # неизвестный язык → русский
+    assert t("errors.generic", "kk") != t("errors.generic", "ru")
     assert t("no.such.key", "ru") == "no.such.key"
+
+
+def test_all_languages_have_same_keys_and_placeholders():
+    import re
+
+    from app.i18n import SUPPORTED_LANGS, _load
+
+    def flat(tree, prefix=""):
+        for key, value in tree.items():
+            if isinstance(value, dict):
+                yield from flat(value, f"{prefix}{key}.")
+            else:
+                yield prefix + key, sorted(re.findall(r"{\w+}", value))
+
+    ru = dict(flat(_load("ru")))
+    for lang in SUPPORTED_LANGS:
+        assert dict(flat(_load(lang))) == ru, lang

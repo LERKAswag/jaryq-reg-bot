@@ -100,13 +100,13 @@ async def _lifecycle(app: web.Application):
 
 
 async def _set_commands(bot: Bot) -> None:
-    """Подсказки команд в меню Telegram для участников (ru по умолчанию, en для англоязычных)."""
+    """Подсказки команд в меню Telegram для участников (ru по умолчанию, kk и en по языку Telegram)."""
     from aiogram.types import BotCommand, BotCommandScopeAllPrivateChats
 
     from app.i18n import t
 
     scope = BotCommandScopeAllPrivateChats()
-    for lang, code in (("ru", None), ("en", "en")):
+    for lang, code in (("ru", None), ("kk", "kk"), ("en", "en")):
         commands = [
             BotCommand(command="start", description=t("commands.start", lang)),
             BotCommand(command="menu", description=t("commands.menu", lang)),

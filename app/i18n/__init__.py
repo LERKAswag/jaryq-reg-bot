@@ -1,4 +1,4 @@
-"""Тексты бота. Основной язык русский, английский второй.
+"""Тексты бота. Основной язык русский, ещё казахский и английский.
 
 Ключи вида "errors.generic" ищутся в locales/<lang>.yaml; если ключа нет в языке
 пользователя, берётся русский, если нет и там — возвращается сам ключ (видно в тестах).
@@ -10,7 +10,7 @@ from typing import Any
 import yaml
 
 DEFAULT_LANG = "ru"
-SUPPORTED_LANGS = ("ru", "en")
+SUPPORTED_LANGS = ("ru", "kk", "en")
 _DIR = Path(__file__).parent
 
 
@@ -32,9 +32,8 @@ def _lookup(tree: dict[str, Any], key: str) -> str | None:
 
 def pick_lang(language_code: str | None) -> str:
     """Telegram language_code → один из поддерживаемых языков."""
-    if language_code and language_code.split("-")[0].lower() == "en":
-        return "en"
-    return DEFAULT_LANG
+    code = (language_code or "").split("-")[0].lower()
+    return code if code in SUPPORTED_LANGS else DEFAULT_LANG
 
 
 def t(key: str, lang: str = DEFAULT_LANG, **kwargs: Any) -> str:

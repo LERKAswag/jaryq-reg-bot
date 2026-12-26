@@ -27,7 +27,7 @@ router = Router(name="admin_content")
 router.message.filter(F.chat.type == "private")
 
 TITLES = {"schedule": "🗓 Расписание", "location": "📍 Локация", "contacts": "☎️ Контакты"}
-LANG_FLAGS = {"ru": "RU", "en": "EN"}
+LANG_FLAGS = {"ru": "RU", "kk": "KZ", "en": "EN"}
 MAX_TEXT = 4000
 
 
