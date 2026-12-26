@@ -24,7 +24,7 @@ RU:
 ```text
 🎉 <b>{name}, поздравляем с прохождением отбора!</b>
 
-Теперь ты официально в <b>JARYQ</b>, и впереди трехдневный кейс-чемпионат, на котором твои идеи превратятся в реализуемые технические решения💡
+Теперь ты официально в <b>JARYQ</b>, и впереди трехдневный кейс-чемпионат! Этот бот станет твоим главным проводником на время чемпионата и в прохождении бинго 🪪
 
 📍 <b>Venue:</b> Nazarbayev University
 🗓 <b>Date:</b> 29–31 января
@@ -36,7 +36,7 @@ EN:
 ```text
 🎉 <b>{name}, congrats on passing the selection!</b>
 
-You're officially in <b>JARYQ</b>, with a three-day case championship ahead, where your ideas will turn into feasible technical solutions💡
+You're officially in <b>JARYQ</b>, with a three-day case championship ahead! This bot will be your main guide throughout the championship and in completing the bingo 🪪
 
 📍 <b>Venue:</b> Nazarbayev University
 🗓 <b>Date:</b> January 29–31
