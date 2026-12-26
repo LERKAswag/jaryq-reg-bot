@@ -1364,7 +1364,7 @@ user_id: {user_id}
 Строка 139:
 ```text
 Добавить кнопки-ссылки? Пришли строки вида
-<code>Регистрация | https://example.com</code>
+<code>Регистрация | https://t.me/aiesec_JARYQ</code>
 (по одной кнопке на строку)
 ```
 

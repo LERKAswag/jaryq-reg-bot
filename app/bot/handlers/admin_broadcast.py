@@ -136,7 +136,7 @@ async def _ask_buttons(message: Message, state: FSMContext, session: AsyncSessio
     await state.set_data({"broadcast_id": b.id})
     await state.set_state(BroadcastStates.buttons)
     await message.answer(
-        "Добавить кнопки-ссылки? Пришли строки вида\n<code>Регистрация | https://example.com</code>\n(по одной кнопке на строку)",
+        "Добавить кнопки-ссылки? Пришли строки вида\n<code>Регистрация | https://t.me/aiesec_JARYQ</code>\n(по одной кнопке на строку)",
         reply_markup=_kb([_btn("Без кнопок", "bc:nobuttons")]),
     )
 
