@@ -53,7 +53,7 @@ async def test_link_by_token(h, session):
     p = await participant(session, "aru@mail.com")
     assert p.telegram_user_id == ARU and p.telegram_username == "aru_b" and p.lang == "en"
     welcome = h.session.texts(ARU)[0]
-    assert "Aru" in welcome and "congrats" in welcome and "t.me/business_cup_2026" in welcome
+    assert "Aru" in welcome and "congrats" in welcome and "t.me/aiesec_JARYQ" in welcome
     assert "Rockets" not in welcome and "Team:" not in welcome  # команду в приветствии не показываем
     assert any("photo hunt" in t for t in h.session.texts(ARU))  # кнопка в бот игр
     assert await session.scalar(select(func.count()).select_from(OutboundEvent)) == 1  # событие для бота игр
@@ -126,7 +126,7 @@ async def test_status_and_pages(h, session):
     h.session.clear()
     await h.text(ARU, "👤 Мой статус")
     status = h.session.last_text(ARU)
-    assert "Aru Bekova" in status and "Первый этап отбора пройден" in status and "t.me/business_cup_2026" in status
+    assert "Aru Bekova" in status and "Первый этап отбора пройден" in status and "t.me/aiesec_JARYQ" in status
     assert "Rockets" not in status and "Dana" not in status and "Команда" not in status
     assert "Опрос" not in status and "в боте" not in status and "✅ Dana" not in status
 
@@ -199,7 +199,7 @@ async def test_account_held_by_deselected_record_moves_to_active_one(h, session)
 def test_first_message_wording():
     from app.i18n import t
 
-    text = t("start.welcome", "en", name="Amira", channel="https://t.me/business_cup_2026")
+    text = t("start.welcome", "en", name="Amira", channel="https://t.me/aiesec_JARYQ")
     assert text.endswith("All the main news will be there!") and "Team" not in text
 
 
